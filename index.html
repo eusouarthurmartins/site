@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Arthur Martins</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- OPEN GRAPH -->
+<meta property="og:title" content="Links oficiais | Arthur Martins">
+<meta property="og:description" content="Acesse os links oficiais de Arthur, redes sociais e principais contatos em um só lugar.">
+<meta property="og:image" content="https://euarthurmartins.com/assets/og-image.jpg">
+<meta property="og:url" content="https://euarthurmartins.com">
+<meta property="og:type" content="website">
+
+<!-- Twitter / WhatsApp -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://euarthurmartins.com/assets/og-image.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+<!-- LINKS -->
+<!-- 1. NOVA SEÇÃO WRAPPER COM FUNDO FULL-WIDTH -->
+<section class="bio-background-wrapper">
+  <main class="bio-container" id="bioLinks">
+    <header class="bio-header">
+      <span class="bio-header-label">LINKS OFICIAIS</span>
+      <h1>Arthur Martins</h1>
+      <p>Meus canais, projetos e contatos em um só lugar.</p>
+    </header>
+
+    <section class="bio-links">
+
+
+
+
+
+
+
+
+
+    <!-- 2 em cima -->
+    <div class="bio-card" id="openMenu">
+  <img src="assets/buttons/whatsapp.png" alt="WhatsApp">
+</div>
+
+
+    <a href="https://www.youtube.com/@euarthurmartins/featured" class="bio-card" target="_blank">
+      <img src="assets/buttons/youtube.png" alt="Youtube">
+    </a>
+
+
+    <!-- 1 central -->
+<a href="https://www.instagram.com/eumartinsarthur/" class="bio-card center" target="_blank" rel="noopener noreferrer">
+  <img src="assets/buttons/instagram.png" alt="Instagram">
+</a>
+
+
+    <!-- 2 embaixo -->
+    <a href="https://www.tiktok.com/@eusouarthurmartins" class="bio-card" target="_blank">
+      <img src="assets/buttons/tiktok.png" alt="TikTok">
+    </a>
+
+    <a href="https://pay.kiwify.com.br/INRNV30" class="bio-card" target="_blank">
+      <img src="assets/buttons/site.png" alt="Site">
+    </a>
+
+  </section>
+
+  <footer class="bio-footer">
+    <span class="footer-line"></span>
+    <p>© 2026 <strong>Arthur Martins</strong></p>
+    <span>Todos os direitos reservados.</span>
+  </footer>
+</main>
+
+<!-- MENU MODAL PREMIUM -->
+<div id="menuModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Menu de Contato</h2>
+
+    <form id="menuForm">
+      <label for="name">Nome:</label>
+      <input type="text" id="name" name="name" placeholder="Seu nome" required>
+
+      <p>Selecione os serviços:</p>
+      <label><input type="checkbox" name="service" value="Fazer uma Alavancagem |"> Fazer uma Alavancagem</label>
+      <label>
+  <input type="checkbox" name="service" value="Participar das Lives |">
+  Participar das Lives
+</label>
+<label>
+  <input type="checkbox" name="service" value="Fazer uma Mentoria Particular |">
+  Fazer uma Mentoria Particular
+</label>
+      
+     
+
+      <label for="obs">Observações:</label>
+      <textarea id="obs" name="obs" placeholder="Escreva algo se quiser..."></textarea>
+
+      <div class="modal-buttons">
+        <button type="submit" class="btn-send">Enviar</button>
+        <button type="button" class="btn-back" id="backBtn">Voltar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+
+
+
+
+
+
+  
+ const modal = document.getElementById("menuModal");
+const openBtn = document.getElementById("openMenu");
+const closeBtn = modal.querySelector(".close");
+const backBtn = document.getElementById("backBtn");
+
+openBtn.addEventListener("click", e => {
+  e.preventDefault();
+  modal.style.display = "flex"; // abre o modal
+});
+
+closeBtn.addEventListener("click", () => {
+  modal.style.display = "none"; // fecha
+});
+
+backBtn.addEventListener("click", () => {
+  modal.style.display = "none"; // fecha
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+
+window.addEventListener("click", e => {
+  if (e.target === modal) modal.style.display = "none"; // fecha ao clicar fora
+});
+
+
+  
+  /* ENVIO WHATSAPP */
+  const form = document.getElementById("menuForm");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const obs = document.getElementById("obs").value;
+    const services = Array.from(document.querySelectorAll('input[name="service"]:checked'))
+                          .map(cb => cb.value)
+                          .join(', ');
+    const message = `Nome: ${name}\nServiços: ${services}\nObservações: ${obs}`;
+    const phone = "+5522998747813"; // ATENÇÃO: Substitua pelo número de telefone do trader
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank");
+  });
+
+});
+</script>
+
+</body>
+</html>
